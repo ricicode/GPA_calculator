@@ -1,3 +1,4 @@
+#include <iomanip>
 #include <iostream>
 #include <vector>
 
@@ -30,7 +31,14 @@ int main() {
 
   std::vector<Grade> grades = {ZAL, ZDM, ZSO, ZPS, ZMT, ZWA};
 
-  std::cout << calculate(grades) << "\n";
+  // std::cout << calculate(grades) << "\n";
+
+  std::vector<Grade> table;
+
+  for (Grade grade : grades) {
+    std::cout << "VALUE: " << std::setw(5) << grade.value << " | "
+              << "WEIGHT: " << grade.weight << "\n";
+  }
 
   return 0;
 }
