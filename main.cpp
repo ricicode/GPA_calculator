@@ -26,6 +26,9 @@ int main() {
 
   Table *table = new Table(grades);
   table->print();
+  table->move(-1);
+  std::cout << "---------------------------------------\n";
+  table->print();
 
   std::cout << "\n";
   std::cout << "GPA: " << calculate(grades) << "\n";

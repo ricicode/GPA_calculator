@@ -1,6 +1,5 @@
 #include "grade.cpp"
 #include <cstddef>
-#include <iostream>
 #include <print>
 #include <vector>
 
@@ -13,11 +12,15 @@ class Table {
 public:
   std::size_t selectedRow;
   std::vector<Grade> grades;
+  std::size_t size;
 
   Table(std::vector<Grade> grades) {
     this->grades = grades;
     selectedRow = 0;
+    size = grades.size();
   }
+
+  void move(int step) { selectedRow = (selectedRow + step + size) % size; }
 
   void print() {
     // HEADER
