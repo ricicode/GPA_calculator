@@ -1,10 +1,13 @@
 #include "grade.cpp"
 #include <cstddef>
+#include <ostream>
 #include <print>
+#include <sstream>
 #include <vector>
 
 namespace Colors {
 std::string RESET = "\033[0m";
+std::string CLEAR_SCREEN = "\033[2J";
 std::string RED = "\033[41m";
 } // namespace Colors
 
@@ -20,20 +23,31 @@ public:
     size = grades.size();
   }
 
-  void move(int step) { selectedRow = (selectedRow + step + size) % size; }
+  void move(int step) {
+    selectedRow = (selectedRow + step + size) % size;
+    print();
+  }
 
   void print() {
+    std::ostringstream buffer;
+
+    // CLEAR THE SCREEN BEFORE PRINTING
+    std::print(buffer, "{}\033[H", Colors::CLEAR_SCREEN);
+
     // HEADER
-    std::println("{:>6} | {:>6}", "VALUE", "WEIGHT");
-    std::println("{:-^7}+{:-^7}", "", "");
+    std::println(buffer, "{:>6} | {:>6}", "VALUE", "WEIGHT");
+    std::println(buffer, "{:-^7}+{:-^7}", "", "");
 
     // BODY
     for (std::size_t i = 0; i < grades.size(); ++i) {
       if (i == selectedRow)
-        std::println("{}{:>6.1f} | {:>6.0f}{}", Colors::RED, grades[i].value,
-                     grades[i].weight, Colors::RESET);
+        std::println(buffer, "{}{:>6.1f} | {:>6.0f}{}", Colors::RED,
+                     grades[i].value, grades[i].weight, Colors::RESET);
       else
-        std::println("{:>6.1f} | {:>6.0f}", grades[i].value, grades[i].weight);
+        std::println(buffer, "{:>6.1f} | {:>6.0f}", grades[i].value,
+                     grades[i].weight);
     }
+
+    std::print("{}", buffer.view());
   }
 };
