@@ -1,5 +1,6 @@
 #include <iomanip>
 #include <iostream>
+#include <print>
 #include <vector>
 
 struct Grade {
@@ -9,7 +10,7 @@ struct Grade {
   float result = value * weight;
 };
 
-float calculate(std::vector<Grade> grades) {
+float calculate(const std::vector<Grade> &grades) {
   float sum = 0;
   int weights = 0;
 
@@ -19,6 +20,17 @@ float calculate(std::vector<Grade> grades) {
   }
 
   return sum / weights;
+}
+
+void printTable(const std::vector<Grade> &grades) {
+  // HEADER
+  std::println("{:>6} | {:>6}", "VALUE", "WEIGHT");
+  std::println("{:-^7}+{:-^7}", "", "");
+
+  // BODY
+  for (const Grade &grade : grades) {
+    std::println("{:>6.1f} | {:>6.0f}", grade.value, grade.weight);
+  }
 }
 
 int main() {
@@ -31,14 +43,11 @@ int main() {
 
   std::vector<Grade> grades = {ZAL, ZDM, ZSO, ZPS, ZMT, ZWA};
 
-  // std::cout << calculate(grades) << "\n";
-
   std::vector<Grade> table;
 
-  for (Grade grade : grades) {
-    std::cout << "VALUE: " << std::setw(5) << grade.value << " | "
-              << "WEIGHT: " << grade.weight << "\n";
-  }
+  printTable(grades);
+  std::cout << "\n";
+  std::cout << "GPA: " << calculate(grades) << "\n";
 
   return 0;
 }
