@@ -32,6 +32,18 @@ public:
     print();
   }
 
+  void add(Grade grade) {
+    grades.push_back(grade);
+    size++;
+  }
+
+  void remove() {
+    grades.erase(grades.begin() + selectedRow);
+    size--;
+
+    selectedRow == 0 ? selectedRow = 0 : selectedRow--;
+  }
+
   void print() {
     std::ostringstream buffer;
 

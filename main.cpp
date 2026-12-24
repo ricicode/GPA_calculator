@@ -31,7 +31,7 @@ int main() {
   app->run();
 
   std::cout << "\n";
-  std::cout << "GPA: " << calculate(grades) << "\n";
+  std::cout << "GPA: " << calculate(table->grades) << "\n";
 
   return 0;
 }
