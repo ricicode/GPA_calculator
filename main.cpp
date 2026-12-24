@@ -25,13 +25,13 @@ int main() {
 
   std::vector<Grade> grades = {ZAL, ZDM, ZSO, ZPS, ZMT, ZWA};
 
-  Table *table = new Table(grades);
-  App *app = new App(table);
+  Table table(grades);
+  App app(table);
 
-  app->run();
+  app.run();
 
   std::cout << "\n";
-  std::cout << "GPA: " << calculate(table->grades) << "\n";
+  std::cout << "GPA: " << calculate(table.grades) << "\n";
 
   return 0;
 }

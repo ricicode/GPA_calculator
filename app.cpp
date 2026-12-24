@@ -13,14 +13,11 @@ std::string VISIBLE = "\033[?25h";
 class App {
 public:
   bool isRunning;
-  Table *table;
+  Table &table;
 
-  App(Table *table) {
-    this->table = table;
-    isRunning = false;
-  }
+  App(Table &table) : table(table) { isRunning = false; }
 
-  ~App() { delete table; }
+  ~App() {}
 
   void setRaw(bool raw) {
     if (raw)
@@ -35,19 +32,19 @@ public:
 
     switch (input) {
     case 'j':
-      table->move(1);
+      table.move(1);
       break;
 
     case 'k':
-      table->move(-1);
+      table.move(-1);
       break;
 
     case 'a':
-      table->add(buildGrade());
+      table.add(buildGrade());
       break;
 
     case 'd':
-      table->remove();
+      table.remove();
       break;
 
     case 'q':
@@ -80,7 +77,7 @@ public:
       std::cout << Cursor::INVISIBLE;
       setRaw(true);
 
-      table->print();
+      table.print();
 
       readInput();
     }

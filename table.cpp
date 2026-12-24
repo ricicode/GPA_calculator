@@ -16,13 +16,10 @@ std::string RED = "\033[41m";
 class Table {
 public:
   std::size_t selectedRow;
-  std::vector<Grade> grades;
+  std::vector<Grade> &grades;
   std::size_t size;
 
-  Table() {}
-
-  Table(std::vector<Grade> grades) {
-    this->grades = grades;
+  Table(std::vector<Grade> &grades) : grades(grades) {
     selectedRow = 0;
     size = grades.size();
   }
@@ -38,6 +35,9 @@ public:
   }
 
   void remove() {
+    if (grades.empty())
+      return;
+
     grades.erase(grades.begin() + selectedRow);
     size--;
 
