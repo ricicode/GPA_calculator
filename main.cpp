@@ -1,11 +1,7 @@
+#include "app.cpp"
 #include "table.cpp"
 #include <iostream>
 #include <vector>
-
-namespace Cursor {
-std::string INVISIBLE = "\033[?25l";
-std::string VISIBLE = "\033[?25h";
-} // namespace Cursor
 
 float calculate(const std::vector<Grade> &grades) {
   float sum = 0;
@@ -30,36 +26,12 @@ int main() {
   std::vector<Grade> grades = {ZAL, ZDM, ZSO, ZPS, ZMT, ZWA};
 
   Table *table = new Table(grades);
-  char input;
-  bool isRunning = true;
+  App *app = new App(table);
 
-  while (isRunning) {
-    std::cout << Cursor::INVISIBLE;
+  app->run();
 
-    table->print();
-    std::cin >> input;
+  std::cout << "\n";
+  std::cout << "GPA: " << calculate(grades) << "\n";
 
-    switch (input) {
-    case 'j':
-      table->move(-1);
-      break;
-
-    case 'k':
-      table->move(1);
-      break;
-
-    case 'q':
-      isRunning = false;
-      break;
-
-    default:
-      break;
-    }
-
-    std::cout << "\n";
-    std::cout << "GPA: " << calculate(grades) << "\n";
-  }
-
-  std::cout << Cursor::VISIBLE;
   return 0;
 }

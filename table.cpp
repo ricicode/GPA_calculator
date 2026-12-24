@@ -1,3 +1,5 @@
+#pragma once
+
 #include "grade.cpp"
 #include <cstddef>
 #include <ostream>
@@ -16,6 +18,8 @@ public:
   std::size_t selectedRow;
   std::vector<Grade> grades;
   std::size_t size;
+
+  Table() {}
 
   Table(std::vector<Grade> grades) {
     this->grades = grades;

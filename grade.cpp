@@ -1,3 +1,5 @@
+#pragma once
+
 struct Grade {
   float value;
   float weight;
