@@ -1,19 +1,6 @@
 #include "app.cpp"
 #include "table.cpp"
-#include <iostream>
 #include <vector>
-
-float calculate(const std::vector<Grade> &grades) {
-  float sum = 0;
-  int weights = 0;
-
-  for (Grade grade : grades) {
-    sum += grade.result;
-    weights += grade.weight;
-  }
-
-  return sum / weights;
-}
 
 int main() {
   Grade ZAL = {1.5, 6};
@@ -29,9 +16,6 @@ int main() {
   App app(table);
 
   app.run();
-
-  std::cout << "\n";
-  std::cout << "GPA: " << calculate(table.grades) << "\n";
 
   return 0;
 }

@@ -24,10 +24,7 @@ public:
     size = grades.size();
   }
 
-  void move(int step) {
-    selectedRow = (selectedRow + step + size) % size;
-    print();
-  }
+  void move(int step) { selectedRow = (selectedRow + step + size) % size; }
 
   void add(Grade grade) {
     grades.push_back(grade);
@@ -64,6 +61,32 @@ public:
                      grades[i].weight);
     }
 
+    std::println(buffer, "\n");
+    std::println(buffer, "GPA: {:.2f}", calculateGPA(grades));
+    std::println(buffer, "\n");
+    std::println(buffer, "{}", buildHelp());
+
     std::print("{}", buffer.view());
+  }
+
+  std::string buildHelp() {
+    return "[J] Down    [K] Up    [A] Add New Grade    [D] Delete Selected "
+           "Grade    [Q] "
+           "Quit";
+  }
+
+  float calculateGPA(const std::vector<Grade> &grades) {
+    if (grades.empty())
+      return 0.0;
+
+    float sum = 0;
+    int weights = 0;
+
+    for (Grade grade : grades) {
+      sum += grade.result;
+      weights += grade.weight;
+    }
+
+    return sum / weights;
   }
 };

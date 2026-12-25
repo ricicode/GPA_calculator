@@ -3,6 +3,7 @@
 #include "table.cpp"
 #include <cstdlib>
 #include <iostream>
+#include <print>
 #include <string>
 
 namespace Cursor {
@@ -65,7 +66,15 @@ public:
     std::string value;
     std::string weight;
 
-    std::cin >> value >> weight;
+    std::println("\n");
+
+    std::print("Grade Value: ");
+    std::cin >> value;
+
+    std::print("\n");
+
+    std::print("Grade Weight: ");
+    std::cin >> weight;
 
     return Grade{std::stof(value), std::stof(weight)};
   }
