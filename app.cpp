@@ -63,10 +63,16 @@ public:
     setRaw(false);
     std::cout << Cursor::VISIBLE;
 
+    std::string course;
     std::string value;
     std::string weight;
 
     std::println("\n");
+
+    std::print("Course Name: ");
+    std::cin >> course;
+
+    std::print("\n");
 
     std::print("Grade Value: ");
     std::cin >> value;
@@ -76,7 +82,7 @@ public:
     std::print("Grade Weight: ");
     std::cin >> weight;
 
-    return Grade{std::stof(value), std::stof(weight)};
+    return Grade{course, std::stof(value), std::stof(weight)};
   }
 
   void run() {

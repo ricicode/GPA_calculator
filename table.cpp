@@ -16,15 +16,23 @@ std::string RED = "\033[41m";
 class Table {
 public:
   std::size_t selectedRow;
-  std::vector<Grade> &grades;
+  std::vector<Grade> grades;
   std::size_t size;
 
-  Table(std::vector<Grade> &grades) : grades(grades) {
+  Table() {
+    grades = {};
+    grades.reserve(5);
+
     selectedRow = 0;
     size = grades.size();
   }
 
-  void move(int step) { selectedRow = (selectedRow + step + size) % size; }
+  void move(int step) {
+    if (grades.empty())
+      return;
+
+    selectedRow = (selectedRow + step + size) % size;
+  }
 
   void add(Grade grade) {
     grades.push_back(grade);
@@ -48,17 +56,17 @@ public:
     std::print(buffer, "{}\033[H", Colors::CLEAR_SCREEN);
 
     // HEADER
-    std::println(buffer, "{:>6} | {:>6}", "VALUE", "WEIGHT");
-    std::println(buffer, "{:-^7}+{:-^7}", "", "");
+    std::println(buffer, " {:<6} | {:>6} | {:>6} ", "COURSE", "VALUE",
+                 "WEIGHT");
+    std::println(buffer, "{:-^8}+{:-^8}+{:-^8}", "", "", "");
 
     // BODY
     for (std::size_t i = 0; i < grades.size(); ++i) {
-      if (i == selectedRow)
-        std::println(buffer, "{}{:>6.1f} | {:>6.0f}{}", Colors::RED,
-                     grades[i].value, grades[i].weight, Colors::RESET);
-      else
-        std::println(buffer, "{:>6.1f} | {:>6.0f}", grades[i].value,
-                     grades[i].weight);
+      const std::string &red = (i == selectedRow) ? Colors::RED : "";
+      const std::string &reset = (i == selectedRow) ? Colors::RESET : "";
+
+      std::println(buffer, "{} {:<6} | {:>6.1f} | {:>6.0f} {}", red,
+                   grades[i].course, grades[i].value, grades[i].weight, reset);
     }
 
     std::println(buffer, "\n");
