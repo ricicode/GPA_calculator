@@ -39,6 +39,17 @@ public:
     size++;
   }
 
+  void edit(Grade other) {
+    if (grades.empty())
+      return;
+
+    Grade &grade = grades[selectedRow];
+
+    grade.course = other.course;
+    grade.value = other.value;
+    grade.weight = other.weight;
+  }
+
   void remove() {
     if (grades.empty())
       return;
@@ -78,7 +89,8 @@ public:
   }
 
   std::string buildHelp() {
-    return "[J] Down    [K] Up    [A] Add New Grade    [D] Delete Selected "
+    return "[J] Down    [K] Up    [A] Add New Grade    [E] Edit Selected Grade "
+           "   [D] Delete Selected "
            "Grade    [Q] "
            "Quit";
   }
@@ -96,5 +108,12 @@ public:
     }
 
     return sum / weights;
+  }
+
+  Grade getSelectedGrade() {
+    if (grades.empty())
+      return {};
+
+    return grades[selectedRow];
   }
 };

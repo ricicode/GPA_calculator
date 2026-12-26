@@ -41,7 +41,11 @@ public:
       break;
 
     case 'a':
-      table.add(buildGrade());
+      table.add(buildGrade(false));
+      break;
+
+    case 'e':
+      table.edit(buildGrade(true));
       break;
 
     case 'd':
@@ -59,28 +63,33 @@ public:
     }
   }
 
-  Grade buildGrade() {
+  std::string prompt(std::string label, std::string &current) {
+    if (current.empty())
+      std::print("{}: ", label);
+    else
+      std::print("{}: [{}]: ", label, current);
+
+    std::string input;
+    std::getline(std::cin, input);
+
+    return input.empty() ? current : input;
+  }
+
+  Grade buildGrade(bool edit) {
     setRaw(false);
     std::cout << Cursor::VISIBLE;
 
-    std::string course;
-    std::string value;
-    std::string weight;
+    std::string course = edit ? table.getSelectedGrade().course : "";
+    std::string value =
+        edit ? std::format("{:.1f}", table.getSelectedGrade().value) : "";
+    std::string weight =
+        edit ? std::format("{:.0f}", table.getSelectedGrade().weight) : "";
 
     std::println("\n");
 
-    std::print("Course Name: ");
-    std::cin >> course;
-
-    std::print("\n");
-
-    std::print("Grade Value: ");
-    std::cin >> value;
-
-    std::print("\n");
-
-    std::print("Grade Weight: ");
-    std::cin >> weight;
+    course = prompt("Course Name", course);
+    value = prompt("Grade Value", value);
+    weight = prompt("Grade Weight", weight);
 
     return Grade{course, std::stof(value), std::stof(weight)};
   }
