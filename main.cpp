@@ -1,9 +1,13 @@
 #include "app.cpp"
 #include "table.cpp"
-#include <vector>
+#include <print>
 
 int main() {
-  Table table{};
+  float gpa;
+  std::print("Your current GPA: ");
+  std::cin >> gpa;
+
+  Table table(gpa);
   App app(table);
 
   app.run();

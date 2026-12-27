@@ -18,8 +18,11 @@ public:
   std::size_t selectedRow;
   std::vector<Grade> grades;
   std::size_t size;
+  float currentGPA;
 
-  Table() {
+  Table(float currentGPA) {
+    this->currentGPA = currentGPA;
+
     grades = {};
     grades.reserve(5);
 
@@ -43,11 +46,7 @@ public:
     if (grades.empty())
       return;
 
-    Grade &grade = grades[selectedRow];
-
-    grade.course = other.course;
-    grade.value = other.value;
-    grade.weight = other.weight;
+    grades[selectedRow] = other;
   }
 
   void remove() {
@@ -80,6 +79,7 @@ public:
                    grades[i].course, grades[i].value, grades[i].weight, reset);
     }
 
+    // GPA AND COMMANDS
     std::println(buffer, "\n");
     std::println(buffer, "GPA: {:.2f}", calculateGPA(grades));
     std::println(buffer, "\n");
@@ -97,7 +97,7 @@ public:
 
   float calculateGPA(const std::vector<Grade> &grades) {
     if (grades.empty())
-      return 0.0;
+      return currentGPA != 0 ? currentGPA : 0.0;
 
     float sum = 0;
     int weights = 0;
@@ -107,7 +107,12 @@ public:
       weights += grade.weight;
     }
 
-    return sum / weights;
+    float gpa = sum / weights;
+
+    if (currentGPA != 0.0)
+      return (gpa + currentGPA) / 2;
+    else
+      return sum / weights;
   }
 
   Grade getSelectedGrade() {
