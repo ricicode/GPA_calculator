@@ -1,5 +1,4 @@
-#include "app.cpp"
-#include "table.cpp"
+#include "app.h"
 #include <print>
 
 int main() {
