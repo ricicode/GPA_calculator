@@ -8,9 +8,9 @@
 #include <vector>
 
 namespace Colors {
-std::string RESET = "\033[0m";
-std::string CLEAR_SCREEN = "\033[2J";
-std::string RED = "\033[41m";
+inline constexpr std::string_view RESET = "\033[0m";
+inline constexpr std::string_view CLEAR_SCREEN = "\033[2J";
+inline constexpr std::string_view RED = "\033[41m";
 } // namespace Colors
 
 class Table {
@@ -72,8 +72,8 @@ public:
 
     // BODY
     for (std::size_t i = 0; i < grades.size(); ++i) {
-      const std::string &red = (i == selectedRow) ? Colors::RED : "";
-      const std::string &reset = (i == selectedRow) ? Colors::RESET : "";
+      const std::string_view &red = (i == selectedRow) ? Colors::RED : "";
+      const std::string_view &reset = (i == selectedRow) ? Colors::RESET : "";
 
       std::println(buffer, "{} {:<6} | {:>6.1f} | {:>6.0f} {}", red,
                    grades[i].course, grades[i].value, grades[i].weight, reset);
@@ -81,7 +81,7 @@ public:
 
     // GPA AND COMMANDS
     std::println(buffer, "\n");
-    std::println(buffer, "GPA: {:.2f}", calculateGPA(grades));
+    std::println(buffer, "GPA: {:.2f}", calculateGPA());
     std::println(buffer, "\n");
     std::println(buffer, "{}", buildHelp());
 
@@ -95,12 +95,12 @@ public:
            "Quit";
   }
 
-  float calculateGPA(const std::vector<Grade> &grades) {
+  float calculateGPA() {
     if (grades.empty())
       return currentGPA != 0 ? currentGPA : 0.0;
 
     float sum = 0;
-    int weights = 0;
+    float weights = 0;
 
     for (Grade grade : grades) {
       sum += grade.result;

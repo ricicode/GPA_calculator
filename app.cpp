@@ -2,13 +2,14 @@
 
 #include "table.cpp"
 #include <cstdlib>
+#include <exception>
 #include <iostream>
 #include <print>
 #include <string>
 
 namespace Cursor {
-std::string INVISIBLE = "\033[?25l";
-std::string VISIBLE = "\033[?25h";
+inline constexpr std::string_view INVISIBLE = "\033[?25l";
+inline constexpr std::string_view VISIBLE = "\033[?25h";
 } // namespace Cursor
 
 class App {
@@ -18,7 +19,10 @@ public:
 
   App(Table &table) : table(table) { isRunning = false; }
 
-  ~App() {}
+  ~App() {
+    setRaw(false);
+    std::cout << Cursor::VISIBLE;
+  }
 
   void setRaw(bool raw) {
     if (raw)
@@ -91,6 +95,13 @@ public:
     value = prompt("Grade Value", value);
     weight = prompt("Grade Weight", weight);
 
+    try {
+      float valueFloat = std::stof(value);
+      float weightFloat = std::stof(weight);
+    } catch (const std::exception &) {
+      std::println("Invalid number, please try again.");
+    }
+
     return Grade{course, std::stof(value), std::stof(weight)};
   }
 
@@ -98,8 +109,8 @@ public:
     isRunning = true;
 
     while (isRunning) {
-      std::cout << Cursor::INVISIBLE;
       setRaw(true);
+      std::cout << Cursor::INVISIBLE;
 
       table.print();
 
