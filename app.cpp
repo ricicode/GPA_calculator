@@ -79,14 +79,17 @@ Grade App::buildGrade(bool edit) {
   value = prompt("Grade Value", value);
   weight = prompt("Grade Weight", weight);
 
+  float valueFloat;
+  float weightFloat;
+
   try {
-    float valueFloat = std::stof(value);
-    float weightFloat = std::stof(weight);
+    valueFloat = std::stof(value);
+    weightFloat = std::stof(weight);
   } catch (const std::exception &) {
     std::println("Invalid number, please try again.");
   }
 
-  return Grade{course, std::stof(value), std::stof(weight)};
+  return Grade{course, valueFloat, weightFloat};
 }
 
 void App::run() {
