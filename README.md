@@ -35,7 +35,7 @@ GPA: 1.81
 
 ```bash
 # Clone the repository
-git clone <https://github.com/ricicode/GPA_calculator>
+git clone https://github.com/ricicode/GPA_calculator
 cd gpa_calculator
 
 # Configure and build
